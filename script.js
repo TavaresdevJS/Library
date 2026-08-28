@@ -59,22 +59,27 @@ tableEl.addEventListener('click', e => {
 // FUNCTIONS
 
 // Book constructor
-function Book(title, author, pages, read) {
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.read = read;
-  this.id = crypto.randomUUID();
-}
+class Book {
+  constructor(title, author, pages, read) {
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
+    this.id = crypto.randomUUID();
+  }
+  // Method to toggle the read status of a book
+  toggleRead() {
+    this.read = !this.read;
+  }
 
-// Method to toggle the read status of a book
-Book.prototype.toggleRead = function () {
-  this.read = !this.read;
-};
+  static create(title, author, pages, read) {
+    return new Book(title, author, pages, read);
+  }
+}
 
 // Create a new book and add it to the library
 function addBookToLibrary(title, author, pages, read) {
-  const newBook = new Book(title, author, pages, read);
+  const newBook = Book.create(title, author, pages, read);
   myLibrary.push(newBook);
 }
 
